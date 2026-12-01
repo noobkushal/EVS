@@ -1,0 +1,131 @@
+{% extends "_app_shell.html" %}
+{% block title %}Calculation Methodology — EcoLoop{% endblock %}
+{% block topbar_eyebrow %}ISO 14040 / 14044 Framework{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">Mathematical Transparency</span>
+    <h1>LCA Calculation Methodology</h1>
+    <p>Every calculation in EcoLoop is deterministic, reproducible, and executed in Python without AI black boxes.</p>
+  </div>
+</div>
+
+<!-- Functional Unit & System Boundary -->
+<div class="grid-2" style="margin-bottom:22px;">
+  <div class="card card-forest">
+    <span class="eyebrow" style="color:var(--muted-gold);">Functional Unit</span>
+    <h3 style="margin-bottom:10px;">Equivalent Product-Use Service</h3>
+    <p style="font-size:0.92rem; opacity:0.92;">
+      To ensure a mathematically fair comparison, both single-use and reusable alternatives are evaluated across the exact same functional unit: <strong>N equivalent product uses</strong> (one grocery carrying trip or one hydration refill service).
+    </p>
+    <div style="background:rgba(255,255,255,0.1); padding:12px; border-radius:6px; font-size:0.86rem;">
+      Impact per use = Total life-cycle impact &divide; Number of uses (N)
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="eyebrow">Independent Indicators</span>
+    <h3 style="margin-bottom:10px;">No Arbitrary Composite Scores</h3>
+    <p class="text-muted" style="font-size:0.9rem;">
+      EcoLoop evaluates each dimension separately so trade-offs (such as cotton's low carbon vs. high agricultural water demand) remain completely visible:
+    </p>
+    <ul style="margin:0; padding-left:18px; font-size:0.88rem; color:var(--text-main);">
+      <li><strong>Carbon Emissions:</strong> kg CO₂e</li>
+      <li><strong>Cumulative Energy Demand:</strong> MJ</li>
+      <li><strong>Water Consumption:</strong> Litres</li>
+      <li><strong>Economic Cost:</strong> Indian Rupees (₹), modeled separately</li>
+    </ul>
+  </div>
+</div>
+
+<!-- System Boundary Diagram -->
+<div class="card" style="margin-bottom:22px;">
+  <span class="eyebrow">Cradle-to-Grave Boundary</span>
+  <h3 style="margin-bottom:14px;">System Boundary Flow</h3>
+  <div class="lifecycle-strip">
+    <div class="lifecycle-step">
+      <div class="lifecycle-step-num">1</div>
+      <h4>Material Extraction</h4>
+      <p class="text-muted" style="font-size:0.8rem; margin:0;">Polymer feedstock, irrigated cotton, or iron/chromium ore.</p>
+    </div>
+    <div class="lifecycle-step">
+      <div class="lifecycle-step-num">2</div>
+      <h4>Manufacturing</h4>
+      <p class="text-muted" style="font-size:0.8rem; margin:0;">Extrusion, textile weaving, molding, or steel forming.</p>
+    </div>
+    <div class="lifecycle-step">
+      <div class="lifecycle-step-num">3</div>
+      <h4>Transportation</h4>
+      <p class="text-muted" style="font-size:0.8rem; margin:0;">Factory-to-retail distribution freight.</p>
+    </div>
+    <div class="lifecycle-step">
+      <div class="lifecycle-step-num">4</div>
+      <h4>Usage &amp; Washing</h4>
+      <p class="text-muted" style="font-size:0.8rem; margin:0;">Repeated use cycles, rinse water, heating energy, and detergent.</p>
+    </div>
+    <div class="lifecycle-step">
+      <div class="lifecycle-step-num">5</div>
+      <h4>End of Life</h4>
+      <p class="text-muted" style="font-size:0.8rem; margin:0;">Landfill, recycling credit, incineration, plus open litter leakage.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Mathematical Formulas -->
+<div class="grid-2" style="margin-bottom:22px;">
+  <div class="card">
+    <span class="eyebrow">Formulas 1 &amp; 2</span>
+    <h3>Single-Use &amp; Reusable Total Impact</h3>
+    <div class="card-sage" style="padding:14px; border-radius:6px; font-family:monospace; font-size:0.83rem; margin-bottom:12px;">
+      I_single = Mfg + Transport + EOL<br />
+      Total_single(N) = N &times; I_single<br /><br />
+      Units_reusable = ceil(N / Lifetime)<br />
+      Total_reusable(N) = Units_reusable &times; (Mfg + Transport + EOL) + (N &times; Wash_per_use)<br />
+      Per_use_reusable = Total_reusable(N) / N
+    </div>
+    <p class="text-muted" style="font-size:0.84rem; margin:0;">
+      End-of-life blends the selected formal pathway (landfill, recycling, incineration, composting) with the modeled litter leakage fraction.
+    </p>
+  </div>
+
+  <div class="card">
+    <span class="eyebrow">Formulas 3 &amp; 4</span>
+    <h3>Break-Even &amp; Net Savings</h3>
+    <div class="card-sage" style="padding:14px; border-radius:6px; font-family:monospace; font-size:0.83rem; margin-bottom:12px;">
+      Break_even_uses = ceil( Upfront_reusable / (I_single - Wash_per_use) )<br />
+      (defined only when I_single &gt; Wash_per_use)<br /><br />
+      Savings = Total_single(N) - Total_reusable(N)<br />
+      Savings_% = (Savings / Total_single(N)) &times; 100
+    </div>
+    <p class="text-muted" style="font-size:0.84rem; margin:0;">
+      When washing impact per use equals or exceeds single-use impact per use, the denominator is zero or negative and break-even cannot occur.
+    </p>
+  </div>
+</div>
+
+<!-- Washing Conversion Constants & Worked Example -->
+<div class="grid-2">
+  <div class="card">
+    <span class="eyebrow">Use-Phase Transparency</span>
+    <h3>Documented Washing Emission Factors</h3>
+    <div class="stage-row"><span>Grid electricity factor</span><strong class="num">0.197 kg CO₂e / MJ</strong></div>
+    <div class="stage-row"><span>Municipal water supply factor</span><strong class="num">0.0005 kg CO₂e / L</strong></div>
+    <div class="stage-row"><span>Detergent (hand wash)</span><strong class="num">0.005 kg CO₂e / wash</strong></div>
+    <div class="stage-row"><span>Detergent (machine wash)</span><strong class="num">0.015 kg CO₂e / wash</strong></div>
+    <div class="stage-row"><span>Washing disabled</span><strong class="num">0.000 kg CO₂e / use</strong></div>
+  </div>
+
+  <div class="card">
+    <span class="eyebrow">Worked Example</span>
+    <h3>Shopping Bag Carbon Break-Even</h3>
+    <p class="text-muted" style="font-size:0.86rem;">
+      Suppose a single-use HDPE bag emits <strong>0.050 kg CO₂e</strong> per use and a cotton bag has an upfront + end-of-life footprint of <strong>2.38 kg CO₂e</strong>, washed 0.2 times per use (<strong>0.010 kg CO₂e/use</strong>):
+    </p>
+    <div class="card-sage" style="padding:12px; border-radius:6px; font-size:0.85rem;">
+      Net savings per use = 0.050 &minus; 0.010 = <strong>0.040 kg CO₂e/use</strong><br />
+      Break-even = ceil(2.38 / 0.040) = <strong>60 uses</strong>
+    </div>
+  </div>
+</div>
+{% endblock %}

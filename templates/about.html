@@ -1,0 +1,59 @@
+{% extends "_app_shell.html" %}
+{% block title %}About EcoLoop — BMSIT&amp;M{% endblock %}
+{% block topbar_eyebrow %}Academic Project Profile{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">Environmental Studies Mini Project</span>
+    <h1>About EcoLoop</h1>
+    <p>An Interactive Life-Cycle and Reuse Break-Even Analyzer for Sustainable Product Choices — Department of Computer Science and Engineering, BMSIT&amp;M.</p>
+  </div>
+</div>
+
+<div class="card card-forest" style="margin-bottom:22px;">
+  <span class="eyebrow" style="color:var(--muted-gold);">Core Thesis</span>
+  <h2 style="font-size:1.55rem; margin-bottom:10px;">"Reusable is not automatically better. It becomes environmentally better only after being reused enough times."</h2>
+  <p style="margin:0; opacity:0.9;">
+    EcoLoop replaces assumptions with quantitative life-cycle accounting so consumers, educators, and sustainability analysts can inspect exact break-even thresholds across Carbon, Energy, Water, and Cost.
+  </p>
+</div>
+
+<div class="grid-3" style="margin-bottom:22px;">
+  <div class="card">
+    <span class="eyebrow">Frontend Layer</span>
+    <h3>Interactive Analytics UI</h3>
+    <p class="text-muted" style="font-size:0.86rem; margin:0;">
+      Built with semantic HTML5, responsive CSS3, Vanilla JavaScript, Chart.js dynamic visualizations, and lightweight Lucide icons.
+    </p>
+  </div>
+  <div class="card">
+    <span class="eyebrow">Backend &amp; Engine</span>
+    <h3>Flask REST + Python LCA</h3>
+    <p class="text-muted" style="font-size:0.86rem; margin:0;">
+      Deterministic Python calculation modules, strict input validation, rule-based recommendations, and ReportLab PDF + CSV exports.
+    </p>
+  </div>
+  <div class="card">
+    <span class="eyebrow">Persistence</span>
+    <h3>SQLite &amp; SQLAlchemy</h3>
+    <p class="text-muted" style="font-size:0.86rem; margin:0;">
+      Stores product inventories, evidence datasets, academic citations, saved scenarios, and historical comparison analyses locally.
+    </p>
+  </div>
+</div>
+
+<div class="card">
+  <span class="eyebrow">Academic Bibliography</span>
+  <h3 style="margin-bottom:14px;">Referenced Standards &amp; Studies</h3>
+  <div style="display:flex; flex-direction:column; gap:12px;">
+    {% for ref in references %}
+    <div style="padding-bottom:12px; border-bottom:1px solid var(--soft-grey);">
+      <strong>{{ ref.citation }}</strong>
+      <p class="text-muted" style="font-size:0.83rem; margin:4px 0;">{{ ref.notes }}</p>
+      <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;">{{ ref.url }}</a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

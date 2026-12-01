@@ -1,0 +1,310 @@
+[
+  {
+    "name": "Single-Use HDPE Plastic Bag",
+    "category": "shopping_bags",
+    "material": "HDPE (High-Density Polyethylene)",
+    "product_type": "single_use",
+    "description": "Standard thin-film supermarket HDPE carrier bag (~15–20 g, ~15 L grocery capacity). Low upfront footprint per unit, high cumulative impact when discarded after single use.",
+    "purchase_cost": 2.0,
+    "manufacturing_data": {
+      "carbon": 0.041,
+      "energy": 0.78,
+      "water": 0.45,
+      "low": { "carbon": 0.028, "energy": 0.55, "water": 0.30 },
+      "typical": { "carbon": 0.041, "energy": 0.78, "water": 0.45 },
+      "high": { "carbon": 0.058, "energy": 1.05, "water": 0.65 }
+    },
+    "transportation_data": {
+      "carbon": 0.005,
+      "energy": 0.07,
+      "water": 0.02,
+      "low": { "carbon": 0.003, "energy": 0.04, "water": 0.01 },
+      "typical": { "carbon": 0.005, "energy": 0.07, "water": 0.02 },
+      "high": { "carbon": 0.009, "energy": 0.12, "water": 0.04 }
+    },
+    "disposal_data": {
+      "landfill": { "carbon": 0.004, "energy": 0.02, "water": 0.03 },
+      "recycling": { "carbon": -0.010, "energy": -0.18, "water": -0.05 },
+      "incineration": { "carbon": 0.032, "energy": -0.10, "water": 0.01 },
+      "composting": { "carbon": 0.005, "energy": 0.02, "water": 0.03 },
+      "litter_penalty": { "carbon": 0.008, "energy": 0.04, "water": 0.08 }
+    },
+    "default_assumptions": {
+      "disposal_method": "landfill",
+      "litter_leakage_pct": 5.0
+    }
+  },
+  {
+    "name": "Single-Use Kraft Paper Bag",
+    "category": "shopping_bags",
+    "material": "Unbleached Kraft Paper",
+    "product_type": "single_use",
+    "description": "Single-use unbleached paper grocery bag (~55 g, ~15 L capacity). Biodegradable fiber with higher pulping water and transport weight than thin HDPE film.",
+    "purchase_cost": 5.0,
+    "manufacturing_data": {
+      "carbon": 0.085,
+      "energy": 1.45,
+      "water": 3.80,
+      "low": { "carbon": 0.060, "energy": 1.05, "water": 2.60 },
+      "typical": { "carbon": 0.085, "energy": 1.45, "water": 3.80 },
+      "high": { "carbon": 0.120, "energy": 2.00, "water": 5.40 }
+    },
+    "transportation_data": {
+      "carbon": 0.014,
+      "energy": 0.19,
+      "water": 0.05,
+      "low": { "carbon": 0.009, "energy": 0.12, "water": 0.03 },
+      "typical": { "carbon": 0.014, "energy": 0.19, "water": 0.05 },
+      "high": { "carbon": 0.022, "energy": 0.30, "water": 0.08 }
+    },
+    "disposal_data": {
+      "landfill": { "carbon": 0.045, "energy": 0.03, "water": 0.04 },
+      "recycling": { "carbon": -0.020, "energy": -0.35, "water": -0.60 },
+      "incineration": { "carbon": 0.015, "energy": -0.25, "water": 0.02 },
+      "composting": { "carbon": 0.010, "energy": 0.02, "water": 0.03 },
+      "litter_penalty": { "carbon": 0.012, "energy": 0.04, "water": 0.05 }
+    },
+    "default_assumptions": {
+      "disposal_method": "recycling",
+      "litter_leakage_pct": 2.0
+    }
+  },
+  {
+    "name": "Reusable Cotton Bag",
+    "category": "shopping_bags",
+    "material": "Conventional Woven Cotton",
+    "product_type": "reusable",
+    "description": "Heavyweight woven cotton tote (~140–180 g, ~15 L grocery capacity). High agricultural water and textile manufacturing footprint requiring sustained reuse to break even.",
+    "purchase_cost": 120.0,
+    "manufacturing_data": {
+      "carbon": 2.15,
+      "energy": 36.5,
+      "water": 2650.0,
+      "low": { "carbon": 1.45, "energy": 25.0, "water": 1600.0 },
+      "typical": { "carbon": 2.15, "energy": 36.5, "water": 2650.0 },
+      "high": { "carbon": 3.40, "energy": 52.0, "water": 3900.0 }
+    },
+    "transportation_data": {
+      "carbon": 0.14,
+      "energy": 1.9,
+      "water": 0.5,
+      "low": { "carbon": 0.08, "energy": 1.1, "water": 0.3 },
+      "typical": { "carbon": 0.14, "energy": 1.9, "water": 0.5 },
+      "high": { "carbon": 0.25, "energy": 3.2, "water": 0.9 }
+    },
+    "disposal_data": {
+      "landfill": { "carbon": 0.09, "energy": 0.3, "water": 0.5 },
+      "recycling": { "carbon": -0.12, "energy": -2.2, "water": -15.0 },
+      "incineration": { "carbon": 0.18, "energy": -1.5, "water": 0.2 },
+      "composting": { "carbon": 0.04, "energy": 0.1, "water": 0.2 },
+      "litter_penalty": { "carbon": 0.05, "energy": 0.2, "water": 0.5 }
+    },
+    "default_assumptions": {
+      "expected_uses": 100,
+      "reusable_lifetime": 150,
+      "washing_frequency": 0.2,
+      "washing_method": "machine",
+      "water_per_wash": 1.5,
+      "energy_per_wash": 0.18,
+      "cost_per_wash": 1.2,
+      "disposal_method": "landfill",
+      "litter_leakage_pct": 1.0
+    }
+  },
+  {
+    "name": "Reusable Non-Woven PP Bag",
+    "category": "shopping_bags",
+    "material": "Non-Woven Polypropylene",
+    "product_type": "reusable",
+    "description": "Lightweight stitched polypropylene tote (~110 g, ~15 L capacity). Lower manufacturing carbon and water than woven cotton; typically wiped clean rather than machine-washed.",
+    "purchase_cost": 45.0,
+    "manufacturing_data": {
+      "carbon": 0.58,
+      "energy": 10.8,
+      "water": 18.0,
+      "low": { "carbon": 0.40, "energy": 7.5, "water": 12.0 },
+      "typical": { "carbon": 0.58, "energy": 10.8, "water": 18.0 },
+      "high": { "carbon": 0.85, "energy": 15.0, "water": 26.0 }
+    },
+    "transportation_data": {
+      "carbon": 0.06,
+      "energy": 0.8,
+      "water": 0.2,
+      "low": { "carbon": 0.04, "energy": 0.5, "water": 0.1 },
+      "typical": { "carbon": 0.06, "energy": 0.8, "water": 0.2 },
+      "high": { "carbon": 0.10, "energy": 1.4, "water": 0.4 }
+    },
+    "disposal_data": {
+      "landfill": { "carbon": 0.03, "energy": 0.1, "water": 0.2 },
+      "recycling": { "carbon": -0.08, "energy": -1.5, "water": -0.8 },
+      "incineration": { "carbon": 0.22, "energy": -1.2, "water": 0.1 },
+      "composting": { "carbon": 0.03, "energy": 0.1, "water": 0.2 },
+      "litter_penalty": { "carbon": 0.04, "energy": 0.15, "water": 0.3 }
+    },
+    "default_assumptions": {
+      "expected_uses": 60,
+      "reusable_lifetime": 100,
+      "washing_frequency": 0.1,
+      "washing_method": "hand",
+      "water_per_wash": 0.6,
+      "energy_per_wash": 0.02,
+      "cost_per_wash": 0.3,
+      "disposal_method": "recycling",
+      "litter_leakage_pct": 1.5
+    }
+  },
+  {
+    "name": "Single-Use PET Plastic Bottle",
+    "category": "drinking_bottles",
+    "material": "PET (Polyethylene Terephthalate)",
+    "product_type": "single_use",
+    "description": "Disposable 500–750 ml PET drinking water bottle (~22 g). Requires repeated resin molding, bottling, cold transport, and disposal for every single hydration service.",
+    "purchase_cost": 20.0,
+    "manufacturing_data": {
+      "carbon": 0.125,
+      "energy": 2.15,
+      "water": 3.0,
+      "low": { "carbon": 0.09, "energy": 1.60, "water": 2.1 },
+      "typical": { "carbon": 0.125, "energy": 2.15, "water": 3.0 },
+      "high": { "carbon": 0.175, "energy": 2.90, "water": 4.2 }
+    },
+    "transportation_data": {
+      "carbon": 0.022,
+      "energy": 0.31,
+      "water": 0.08,
+      "low": { "carbon": 0.012, "energy": 0.18, "water": 0.04 },
+      "typical": { "carbon": 0.022, "energy": 0.31, "water": 0.08 },
+      "high": { "carbon": 0.040, "energy": 0.52, "water": 0.15 }
+    },
+    "disposal_data": {
+      "landfill": { "carbon": 0.012, "energy": 0.05, "water": 0.10 },
+      "recycling": { "carbon": -0.035, "energy": -0.65, "water": -0.45 },
+      "incineration": { "carbon": 0.068, "energy": -0.25, "water": 0.05 },
+      "composting": { "carbon": 0.012, "energy": 0.05, "water": 0.10 },
+      "litter_penalty": { "carbon": 0.020, "energy": 0.10, "water": 0.25 }
+    },
+    "default_assumptions": {
+      "disposal_method": "recycling",
+      "litter_leakage_pct": 8.0
+    }
+  },
+  {
+    "name": "Single-Use Aluminium Water Can",
+    "category": "drinking_bottles",
+    "material": "Primary/Recycled Aluminium",
+    "product_type": "single_use",
+    "description": "Single-use 500 ml aluminium beverage can (~16 g). High primary smelting energy offset substantially when closed-loop aluminium recycling is modeled.",
+    "purchase_cost": 35.0,
+    "manufacturing_data": {
+      "carbon": 0.195,
+      "energy": 2.95,
+      "water": 3.6,
+      "low": { "carbon": 0.110, "energy": 1.75, "water": 2.2 },
+      "typical": { "carbon": 0.195, "energy": 2.95, "water": 3.6 },
+      "high": { "carbon": 0.290, "energy": 4.20, "water": 5.1 }
+    },
+    "transportation_data": {
+      "carbon": 0.018,
+      "energy": 0.25,
+      "water": 0.06,
+      "low": { "carbon": 0.010, "energy": 0.15, "water": 0.03 },
+      "typical": { "carbon": 0.018, "energy": 0.25, "water": 0.06 },
+      "high": { "carbon": 0.032, "energy": 0.42, "water": 0.11 }
+    },
+    "disposal_data": {
+      "landfill": { "carbon": 0.008, "energy": 0.04, "water": 0.06 },
+      "recycling": { "carbon": -0.095, "energy": -1.45, "water": -0.80 },
+      "incineration": { "carbon": 0.020, "energy": 0.05, "water": 0.04 },
+      "composting": { "carbon": 0.008, "energy": 0.04, "water": 0.06 },
+      "litter_penalty": { "carbon": 0.015, "energy": 0.08, "water": 0.12 }
+    },
+    "default_assumptions": {
+      "disposal_method": "recycling",
+      "litter_leakage_pct": 4.0
+    }
+  },
+  {
+    "name": "Reusable Stainless Steel Bottle",
+    "category": "drinking_bottles",
+    "material": "304 Stainless Steel",
+    "product_type": "reusable",
+    "description": "Durable 750 ml reusable stainless steel bottle (~260 g). Higher initial metallurgy impact, offset rapidly through daily refilling depending on washing water and energy habits.",
+    "purchase_cost": 450.0,
+    "manufacturing_data": {
+      "carbon": 3.10,
+      "energy": 46.0,
+      "water": 82.0,
+      "low": { "carbon": 2.10, "energy": 32.0, "water": 55.0 },
+      "typical": { "carbon": 3.10, "energy": 46.0, "water": 82.0 },
+      "high": { "carbon": 4.40, "energy": 64.0, "water": 120.0 }
+    },
+    "transportation_data": {
+      "carbon": 0.24,
+      "energy": 3.2,
+      "water": 0.9,
+      "low": { "carbon": 0.14, "energy": 1.9, "water": 0.5 },
+      "typical": { "carbon": 0.24, "energy": 3.2, "water": 0.9 },
+      "high": { "carbon": 0.42, "energy": 5.4, "water": 1.5 }
+    },
+    "disposal_data": {
+      "landfill": { "carbon": 0.06, "energy": 0.2, "water": 0.3 },
+      "recycling": { "carbon": -0.85, "energy": -12.0, "water": -18.0 },
+      "incineration": { "carbon": 0.10, "energy": 0.4, "water": 0.3 },
+      "composting": { "carbon": 0.06, "energy": 0.2, "water": 0.3 },
+      "litter_penalty": { "carbon": 0.04, "energy": 0.1, "water": 0.2 }
+    },
+    "default_assumptions": {
+      "expected_uses": 180,
+      "reusable_lifetime": 500,
+      "washing_frequency": 0.5,
+      "washing_method": "hand",
+      "water_per_wash": 0.75,
+      "energy_per_wash": 0.05,
+      "cost_per_wash": 0.40,
+      "disposal_method": "recycling",
+      "litter_leakage_pct": 0.5
+    }
+  },
+  {
+    "name": "Reusable Borosilicate Glass Bottle",
+    "category": "drinking_bottles",
+    "material": "Borosilicate Glass + Silicone Sleeve",
+    "product_type": "reusable",
+    "description": "Refillable 750 ml glass bottle (~380 g). Inert interior easy to rinse cleanly, with moderate kiln melting impact and slightly shorter drop-hazard lifetime.",
+    "purchase_cost": 350.0,
+    "manufacturing_data": {
+      "carbon": 1.85,
+      "energy": 28.0,
+      "water": 44.0,
+      "low": { "carbon": 1.25, "energy": 19.0, "water": 30.0 },
+      "typical": { "carbon": 1.85, "energy": 28.0, "water": 44.0 },
+      "high": { "carbon": 2.65, "energy": 39.0, "water": 65.0 }
+    },
+    "transportation_data": {
+      "carbon": 0.32,
+      "energy": 4.1,
+      "water": 1.1,
+      "low": { "carbon": 0.18, "energy": 2.4, "water": 0.6 },
+      "typical": { "carbon": 0.32, "energy": 4.1, "water": 1.1 },
+      "high": { "carbon": 0.52, "energy": 6.6, "water": 1.8 }
+    },
+    "disposal_data": {
+      "landfill": { "carbon": 0.04, "energy": 0.1, "water": 0.2 },
+      "recycling": { "carbon": -0.45, "energy": -6.5, "water": -8.0 },
+      "incineration": { "carbon": 0.06, "energy": 0.2, "water": 0.2 },
+      "composting": { "carbon": 0.04, "energy": 0.1, "water": 0.2 },
+      "litter_penalty": { "carbon": 0.03, "energy": 0.1, "water": 0.1 }
+    },
+    "default_assumptions": {
+      "expected_uses": 150,
+      "reusable_lifetime": 300,
+      "washing_frequency": 0.5,
+      "washing_method": "hand",
+      "water_per_wash": 0.65,
+      "energy_per_wash": 0.04,
+      "cost_per_wash": 0.35,
+      "disposal_method": "recycling",
+      "litter_leakage_pct": 0.5
+    }
+  }
+]

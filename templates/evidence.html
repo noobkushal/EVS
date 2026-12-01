@@ -1,0 +1,226 @@
+{% extends "_app_shell.html" %}
+{% block title %}Evidence Library — EcoLoop{% endblock %}
+{% block topbar_eyebrow %}Research &amp; Inventory Data{% endblock %}
+
+{% block topbar_actions %}
+<div style="display:flex; gap:8px;">
+  <button id="open-import-btn" type="button" class="btn btn-secondary btn-sm">Import CSV</button>
+  <button id="add-dataset-btn" type="button" class="btn btn-primary btn-sm">+ Add Dataset</button>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">Transparent Provenance</span>
+    <h1>Evidence Library &amp; LCA Datasets</h1>
+    <p>Searchable environmental inventory records distinguishing illustrative demonstration data from verified published literature.</p>
+  </div>
+</div>
+
+<!-- Scientific Integrity Banner -->
+<div class="breakeven-banner warning" style="margin-bottom:20px;">
+  <strong>Scientific Transparency Policy</strong>
+  <div style="font-size:0.85rem; margin-top:4px;">
+    Seeded quantitative baseline values are explicitly marked as <em>"Illustrative sample data – not a verified published LCA value"</em> for academic demonstration. Published references below document the methodological framework and comparative LCA literature.
+  </div>
+</div>
+
+<!-- Filters -->
+<div class="card" style="margin-bottom:20px;">
+  <div class="grid-4" style="gap:12px;">
+    <div>
+      <label class="form-label" for="filter-search">Search Datasets</label>
+      <input id="filter-search" class="form-control" type="text" placeholder="Product, assumption, source..." />
+    </div>
+    <div>
+      <label class="form-label" for="filter-category">Product Category</label>
+      <select id="filter-category" class="form-select">
+        <option value="">All Categories</option>
+        <option value="shopping_bags">Shopping Bags</option>
+        <option value="drinking_bottles">Drinking Bottles</option>
+      </select>
+    </div>
+    <div>
+      <label class="form-label" for="filter-indicator">Indicator</label>
+      <select id="filter-indicator" class="form-select">
+        <option value="">All Indicators</option>
+        <option value="carbon">Carbon (kg CO₂e)</option>
+        <option value="energy">Energy (MJ)</option>
+        <option value="water">Water (Litres)</option>
+      </select>
+    </div>
+    <div>
+      <label class="form-label" for="filter-quality">Data Quality</label>
+      <select id="filter-quality" class="form-select">
+        <option value="">All Data Types</option>
+        <option value="illustrative">Illustrative Sample Only</option>
+        <option value="verified">Verified / Custom Only</option>
+      </select>
+    </div>
+  </div>
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px;">
+    <div style="display:flex; gap:8px; flex:1; min-width:240px;">
+      <input id="filter-material" class="form-control" type="text" placeholder="Filter by Material..." />
+      <input id="filter-source" class="form-control" type="text" placeholder="Filter by Source..." />
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button id="clear-filters-btn" type="button" class="btn btn-ghost btn-sm">Clear Filters</button>
+      <button id="export-evidence-csv-btn" type="button" class="btn btn-secondary btn-sm">Export Filtered CSV</button>
+    </div>
+  </div>
+</div>
+
+<!-- Datasets Table -->
+<div class="card" style="margin-bottom:24px;">
+  <h3 style="margin-bottom:14px; font-size:1.1rem;">Environmental Inventory Records</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Product &amp; Material</th>
+          <th>Indicator</th>
+          <th>Typical Value</th>
+          <th>Low – High Range</th>
+          <th>Source</th>
+          <th>Year</th>
+          <th>Geography</th>
+          <th>Page</th>
+          <th>Data Quality</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="evidence-table-body">
+        <tr><td colspan="10" class="text-muted">Loading datasets...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Published Literature References -->
+<section>
+  <span class="eyebrow">Core Literature</span>
+  <h2 style="margin-bottom:14px; font-size:1.35rem;">Cited LCA Standards &amp; Academic References</h2>
+  <div id="references-list" class="grid-2" style="gap:14px;"></div>
+</section>
+
+<!-- Dataset Detail Modal -->
+<div id="dataset-detail-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 style="margin:0;">Dataset Detail &amp; Provenance</h3>
+      <button id="close-detail-modal" type="button" class="btn btn-ghost btn-sm">Close</button>
+    </div>
+    <div id="dataset-detail-body"></div>
+  </div>
+</div>
+
+<!-- Add / Edit Dataset Modal -->
+<div id="dataset-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="dataset-modal-title" style="margin:0;">Add Environmental Dataset</h3>
+      <button id="close-dataset-modal" type="button" class="btn btn-ghost btn-sm">Close</button>
+    </div>
+    <form id="dataset-form">
+      <div class="grid-2" style="gap:12px;">
+        <div class="form-group">
+          <label class="form-label" for="ev-product-id">Product</label>
+          <select id="ev-product-id" class="form-select" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ev-impact-cat">Impact Indicator</label>
+          <select id="ev-impact-cat" class="form-select" required>
+            <option value="carbon">Carbon</option>
+            <option value="energy">Energy</option>
+            <option value="water">Water</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ev-low">Low Estimate</label>
+          <input id="ev-low" class="form-control" type="number" step="0.001" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ev-typical">Typical Estimate</label>
+          <input id="ev-typical" class="form-control" type="number" step="0.001" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ev-high">High Estimate</label>
+          <input id="ev-high" class="form-control" type="number" step="0.001" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ev-unit">Unit</label>
+          <input id="ev-unit" class="form-control" type="text" required placeholder="kg CO2e / item" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ev-source-name">Source Name</label>
+        <input id="ev-source-name" class="form-control" type="text" required />
+      </div>
+      <div class="grid-3" style="gap:10px;">
+        <div class="form-group">
+          <label class="form-label" for="ev-pub-year">Year</label>
+          <input id="ev-pub-year" class="form-control" type="number" min="1950" max="2100" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ev-page">Page # (if verified)</label>
+          <input id="ev-page" class="form-control" type="text" placeholder="e.g., p. 42" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ev-geo">Geography</label>
+          <input id="ev-geo" class="form-control" type="text" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ev-source-url">Publication URL</label>
+        <input id="ev-source-url" class="form-control" type="url" placeholder="https://..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ev-assumptions">Assumptions</label>
+        <textarea id="ev-assumptions" class="form-control" rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ev-quality">Data Quality Note</label>
+        <input id="ev-quality" class="form-control" type="text" required />
+      </div>
+      <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; margin-bottom:14px;">
+        <input id="ev-illustrative" type="checkbox" />
+        <span>Mark as illustrative sample data (not a verified published LCA figure)</span>
+      </label>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="submit" class="btn btn-primary">Save Dataset</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CSV Import Modal -->
+<div id="csv-import-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 style="margin:0;">Import Environmental Datasets (CSV)</h3>
+      <button id="close-import-modal" type="button" class="btn btn-ghost btn-sm">Close</button>
+    </div>
+    <form id="csv-import-form">
+      <div class="form-group">
+        <label class="form-label" for="csv-file-input">Upload CSV File</label>
+        <input id="csv-file-input" class="form-control" type="file" accept=".csv,text/csv" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="csv-text-input">
+          <span>Or Paste CSV Rows</span>
+          <button id="fill-sample-csv-btn" type="button" class="btn btn-ghost btn-sm">Insert Sample CSV</button>
+        </label>
+        <textarea id="csv-text-input" class="form-control" rows="5" placeholder="product_name,impact_category,low_value,typical_value,high_value,unit,source_name..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="submit" class="btn btn-primary">Validate &amp; Import</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/evidence.js') }}" defer></script>
+{% endblock %}

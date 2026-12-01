@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Life Cycle Assessment of Grocery Carrier Bags",
+    "authors": "Bisinella, V., Albizzati, P. F., Astrup, T. F., & Damgaard, A.",
+    "publication_year": 2018,
+    "publisher": "Danish Environmental Protection Agency (Miljøstyrelsen)",
+    "url": "https://www2.mst.dk/Udgiv/publications/2018/02/978-87-93614-73-4.pdf",
+    "citation": "Bisinella et al. (2018), Danish Environmental Protection Agency – Life Cycle Assessment of Grocery Carrier Bags.",
+    "notes": "Foundational comparative LCA evaluating HDPE, LDPE, paper, and cotton grocery carrier bags across multiple environmental impact categories and reuse thresholds."
+  },
+  {
+    "title": "Life Cycle Assessment of Supermarket Carrier Bags: A Review of the Bags Available in 2006",
+    "authors": "Edwards, C., & Fry, J. M.",
+    "publication_year": 2011,
+    "publisher": "UK Environment Agency",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7bff74ed915d01ba1ca7c7/scho0711buan-e-e.pdf",
+    "citation": "Edwards and Fry (2011), UK Environment Agency – Life Cycle Assessment of Supermarket Carrier Bags.",
+    "notes": "Key UK benchmark demonstrating how reuse counts govern the comparative carbon and resource footprint of single-use vs reusable carrier bags."
+  },
+  {
+    "title": "Environmental management — Life cycle assessment — Principles and framework",
+    "authors": "International Organization for Standardization",
+    "publication_year": 2006,
+    "publisher": "ISO",
+    "url": "https://www.iso.org/standard/37456.html",
+    "citation": "ISO 14040:2006 – Environmental Management: Life Cycle Assessment – Principles and Framework.",
+    "notes": "Defines the four-phase LCA methodology (Goal & Scope, Inventory Analysis, Impact Assessment, Interpretation) and functional unit requirements followed by EcoLoop."
+  },
+  {
+    "title": "Environmental management — Life cycle assessment — Requirements and guidelines",
+    "authors": "International Organization for Standardization",
+    "publication_year": 2006,
+    "publisher": "ISO",
+    "url": "https://www.iso.org/standard/38498.html",
+    "citation": "ISO 14044:2006 – Environmental Management: Life Cycle Assessment – Requirements and Guidelines.",
+    "notes": "Establishes system boundary consistency, allocation rules, sensitivity analysis, and transparent documentation standards for comparative assertions."
+  },
+  {
+    "title": "How Sustainable and Safe Is Drinking from Refill-and-Reuse Bottles? An Analysis Based on Life-Cycle Assessment and Microbiological Quality of Water",
+    "authors": "Summa, D., et al.",
+    "publication_year": 2026,
+    "publisher": "Environmental Research (Elsevier)",
+    "url": "https://doi.org/10.1016/j.envres.2025.123212",
+    "citation": "Summa et al. (2026) – How Sustainable and Safe Is Drinking from Refill-and-Reuse Bottles? An Analysis Based on Life-Cycle Assessment and Microbiological Quality of Water.",
+    "notes": "Evaluates drinking water bottle reuse cycles, highlighting the trade-off between single-use PET impacts and reusable bottle washing frequency and hygiene."
+  }
+]

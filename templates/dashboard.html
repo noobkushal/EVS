@@ -1,0 +1,208 @@
+{% extends "_app_shell.html" %}
+{% block title %}Dashboard — EcoLoop{% endblock %}
+{% block topbar_eyebrow %}Overview Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">Sustainability Analytics</span>
+    <h1>Environmental Impact Overview</h1>
+    <p>Explore the environmental cost of everyday products and discover when reuse makes a difference.</p>
+  </div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+    <div class="segmented" role="group" aria-label="Product Category">
+      <button type="button" class="seg-btn active" data-dash-category="shopping_bags">Shopping Bags</button>
+      <button type="button" class="seg-btn" data-dash-category="drinking_bottles">Drinking Bottles</button>
+    </div>
+    <div class="segmented" role="group" aria-label="Scenario Tier">
+      <button type="button" class="seg-btn" data-dash-tier="low">Low</button>
+      <button type="button" class="seg-btn active" data-dash-tier="typical">Typical</button>
+      <button type="button" class="seg-btn" data-dash-tier="high">High</button>
+    </div>
+    <select id="dash-uses-select" class="form-select" aria-label="Modeled Uses Horizon" style="width:auto; height:34px; padding:4px 10px; font-size:0.82rem;">
+      <option value="">Default Uses</option>
+      <option value="50">50 Uses</option>
+      <option value="100">100 Uses</option>
+      <option value="180">180 Uses</option>
+      <option value="300">300 Uses</option>
+      <option value="500">500 Uses</option>
+    </select>
+  </div>
+</div>
+
+<!-- Loading Skeleton -->
+<div id="dashboard-loading" style="display:none; margin-bottom:18px;">
+  <div class="kpi-grid">
+    <div class="skeleton" style="height:105px;"></div>
+    <div class="skeleton" style="height:105px;"></div>
+    <div class="skeleton" style="height:105px;"></div>
+    <div class="skeleton" style="height:105px;"></div>
+  </div>
+</div>
+
+<!-- Error State -->
+<div id="dashboard-error" class="card" style="display:none; border-color:var(--danger-border); background:var(--danger-bg); margin-bottom:20px;">
+  <strong style="color:var(--danger-text);">Unable to load dashboard analytics</strong>
+  <p id="dashboard-error-msg" style="margin:6px 0 12px;"></p>
+  <button id="dashboard-retry-btn" class="btn btn-secondary btn-sm">Retry</button>
+</div>
+
+<div id="dashboard-content">
+  <!-- 4 Live Calculated KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>Carbon Impact</span>
+        <i data-lucide="cloud" width="16" height="16"></i>
+      </div>
+      <div id="kpi-carbon-val" class="kpi-value">0.00 kg</div>
+      <div id="kpi-carbon-sub" class="kpi-sub">Calculating from SQLite...</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>Energy Consumption</span>
+        <i data-lucide="zap" width="16" height="16"></i>
+      </div>
+      <div id="kpi-energy-val" class="kpi-value">0.0 MJ</div>
+      <div id="kpi-energy-sub" class="kpi-sub">Calculating from SQLite...</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>Water Consumption</span>
+        <i data-lucide="droplets" width="16" height="16"></i>
+      </div>
+      <div id="kpi-water-val" class="kpi-value">0.0 L</div>
+      <div id="kpi-water-sub" class="kpi-sub">Calculating from SQLite...</div>
+    </div>
+
+    <div class="kpi-card kpi-highlight">
+      <div class="kpi-label">
+        <span>Reuse Break-Even</span>
+        <i data-lucide="repeat" width="16" height="16"></i>
+      </div>
+      <div id="kpi-breakeven-val" class="kpi-value">0 uses</div>
+      <div id="kpi-breakeven-sub" class="kpi-sub">Carbon intersection point</div>
+    </div>
+  </div>
+
+  <!-- Metric Selector Bar for All Charts -->
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+    <div>
+      <span class="eyebrow" style="margin:0;">Interactive Chart Metric</span>
+    </div>
+    <div class="segmented" role="group" aria-label="Chart Metric">
+      <button type="button" class="seg-btn active" data-dash-metric="carbon">Carbon (kg CO₂e)</button>
+      <button type="button" class="seg-btn" data-dash-metric="energy">Energy (MJ)</button>
+      <button type="button" class="seg-btn" data-dash-metric="water">Water (Litres)</button>
+    </div>
+  </div>
+
+  <!-- Main 4 Charts -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h3>Environmental Impact Comparison</h3>
+          <p class="text-muted" style="font-size:0.8rem; margin:0;">Plastic bag, cotton bag, single-use bottle &amp; reusable bottle</p>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap">
+        <canvas id="dash-comparison-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h3>Impact Across Reuse Cycles</h3>
+          <p class="text-muted" style="font-size:0.8rem; margin:0;">Cumulative impact curves with break-even marker</p>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap">
+        <canvas id="dash-breakeven-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h3>Environmental Impact Distribution</h3>
+          <p class="text-muted" style="font-size:0.8rem; margin:0;">Reusable product stage breakdown (Mfg, Transport, Washing, EOL)</p>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap">
+        <canvas id="dash-distribution-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h3>Scenario Overview</h3>
+          <p class="text-muted" style="font-size:0.8rem; margin:0;">Low-impact vs Typical vs High-impact variations</p>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap">
+        <canvas id="dash-scenario-chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recommendation & Quick Action -->
+  <div class="recommendation-box">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="max-width:760px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+          <span class="eyebrow" style="color:var(--muted-gold); margin:0;">Deterministic Recommendation</span>
+          <span id="dash-rec-badge" class="badge badge-positive">Evaluating</span>
+        </div>
+        <h3 id="dash-rec-title" style="margin-bottom:8px;">Loading recommendation...</h3>
+        <p id="dash-rec-body" style="margin:0; opacity:0.9; font-size:0.92rem;"></p>
+      </div>
+      <a href="/analyzer" class="btn btn-secondary">Customize Assumptions &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Recent Analyses & Saved Scenarios -->
+  <div class="grid-2">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0; font-size:1.1rem;">Recently Analyzed Comparisons</h3>
+        <a href="/analyzer" style="font-size:0.82rem; font-weight:500;">New Analysis &rarr;</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Comparison</th>
+              <th>Uses</th>
+              <th>Reusable CO₂e</th>
+              <th>Break-Even</th>
+              <th>Outcome</th>
+            </tr>
+          </thead>
+          <tbody id="dash-recent-analyses">
+            <tr><td colspan="5" class="text-muted">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0; font-size:1.1rem;">Saved Scenarios</h3>
+        <a href="/scenarios" style="font-size:0.82rem; font-weight:500;">Manage Scenarios &rarr;</a>
+      </div>
+      <div id="dash-saved-scenarios" class="grid-2" style="gap:12px;">
+        <div class="text-muted">Loading saved scenarios...</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}

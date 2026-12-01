@@ -1,0 +1,330 @@
+{% extends "_app_shell.html" %}
+{% block title %}Product Life-Cycle Analyzer — EcoLoop{% endblock %}
+{% block topbar_eyebrow %}Interactive LCA Workspace{% endblock %}
+
+{% block topbar_actions %}
+<button id="reset-defaults-btn" type="button" class="btn btn-ghost btn-sm">Reset to Defaults</button>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <span class="eyebrow">Step-by-Step Modeling</span>
+    <h1>Product Life-Cycle Analyzer</h1>
+    <p>Compare the environmental impact of single-use and reusable alternatives across their complete life cycles.</p>
+  </div>
+</div>
+
+<!-- Step 1: Select Category -->
+<section style="margin-bottom:22px;">
+  <span class="eyebrow">Step 1 • Select Product Category</span>
+  <div class="category-grid">
+    <button type="button" class="select-card selected" data-category-card="shopping_bags">
+      <div class="select-card-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 7h12l1 13H5L6 7z" />
+          <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+        </svg>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem; margin-bottom:4px;">Shopping Bags</h3>
+        <p class="text-muted" style="font-size:0.83rem; margin:0;">
+          Compare single-use HDPE plastic carrier bags against reusable woven cotton bags.
+        </p>
+      </div>
+    </button>
+
+    <button type="button" class="select-card" data-category-card="drinking_bottles">
+      <div class="select-card-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10 2h4v3l2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-3V2z" />
+          <path d="M9 12h6" />
+        </svg>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem; margin-bottom:4px;">Drinking Bottles</h3>
+        <p class="text-muted" style="font-size:0.83rem; margin:0;">
+          Compare disposable PET water bottles against reusable stainless steel bottles.
+        </p>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- Step 2: Select Products -->
+<section class="card" style="margin-bottom:24px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+    <span class="eyebrow" style="margin:0;">Step 2 • Select Products to Compare</span>
+    <button id="open-custom-product-btn" type="button" class="btn btn-secondary btn-sm">+ Add Custom Product</button>
+  </div>
+  <div class="grid-2">
+    <div style="display:flex; flex-direction:column;">
+      <label class="form-label" for="single-use-select">Single-Use Alternative</label>
+      <select id="single-use-select" class="form-select"></select>
+      <div id="single-use-meta" class="card-sage" style="flex:1; margin-top:10px; padding:12px; border-radius:6px; border:1px solid #d6e2d6;"></div>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <label class="form-label" for="reusable-select">Reusable Alternative</label>
+      <select id="reusable-select" class="form-select"></select>
+      <div id="reusable-meta" class="card-sage" style="flex:1; margin-top:10px; padding:12px; border-radius:6px; border:1px solid #d6e2d6;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Step 3 & Step 4 + Live Results -->
+<div class="analyzer-layout">
+  <!-- Adjustable Assumptions Panel -->
+  <aside class="card assumptions-panel">
+    <span class="eyebrow">Step 3 • Adjustable Assumptions</span>
+    <h3 style="font-size:1.15rem; margin-bottom:14px;">Usage, Washing &amp; Disposal</h3>
+
+    <div id="analyzer-error" class="card" style="display:none; background:var(--danger-bg); border-color:var(--danger-border); color:var(--danger-text); padding:10px 12px; margin-bottom:12px; font-size:0.84rem;"></div>
+
+    <div class="form-group">
+      <label class="form-label" for="input-uses-num">
+        <span>1. Expected Number of Uses</span>
+        <span class="text-muted" style="font-weight:400;">(1 – 1000)</span>
+      </label>
+      <div class="slider-row">
+        <input id="input-uses-range" type="range" min="1" max="1000" value="100" />
+        <input id="input-uses-num" class="form-control slider-number" type="number" min="1" max="10000" value="100" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="input-lifetime">9. Reusable Product Lifetime (uses)</label>
+      <input id="input-lifetime" class="form-control" type="number" min="1" max="50000" value="150" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="input-scenario-tier">Inventory Estimate Tier</label>
+      <select id="input-scenario-tier" class="form-select">
+        <option value="low">Low Estimate</option>
+        <option value="typical" selected>Typical Estimate</option>
+        <option value="high">High Estimate</option>
+      </select>
+    </div>
+
+    <div class="form-group" style="display:flex; align-items:center; justify-content:space-between; background:var(--pale-sage); padding:8px 12px; border-radius:6px; border:1px solid #d6e2d6;">
+      <label for="input-wash-enabled" style="font-size:0.83rem; font-weight:600; color:var(--deep-green); cursor:pointer;">Enable Use-Phase Washing</label>
+      <input id="input-wash-enabled" type="checkbox" checked style="width:16px; height:16px; accent-color:var(--forest-green); cursor:pointer;" />
+    </div>
+
+    <div class="grid-2" style="gap:10px;">
+      <div class="form-group">
+        <label class="form-label" for="input-wash-method">3. Washing Method</label>
+        <select id="input-wash-method" class="form-select">
+          <option value="hand">Hand washing</option>
+          <option value="machine">Machine washing</option>
+          <option value="none">No washing</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="input-wash-freq">2. Washes / Use</label>
+        <input id="input-wash-freq" class="form-control" type="number" step="0.05" min="0" max="10" value="0.2" />
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:10px;">
+      <div class="form-group">
+        <label class="form-label" for="input-water-wash">4. Water / Wash (L)</label>
+        <input id="input-water-wash" class="form-control" type="number" step="0.1" min="0" max="500" value="1.5" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="input-energy-wash">5. Energy / Wash (MJ)</label>
+        <input id="input-energy-wash" class="form-control" type="number" step="0.01" min="0" max="100" value="0.18" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="input-disposal">6. End-of-Life Disposal Method</label>
+      <select id="input-disposal" class="form-select">
+        <option value="landfill">Landfill</option>
+        <option value="recycling">Recycling</option>
+        <option value="incineration">Incineration</option>
+        <option value="composting">Composting</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="input-litter-num">
+        <span>7. Litter Leakage (%)</span>
+        <span class="text-muted" style="font-weight:400;">(0 – 100%)</span>
+      </label>
+      <div class="slider-row">
+        <input id="input-litter-range" type="range" min="0" max="100" step="0.5" value="5" />
+        <input id="input-litter-num" class="form-control slider-number" type="number" min="0" max="100" step="0.5" value="5" />
+      </div>
+      <p class="form-hint">Share of items escaping formal waste collection into open litter, shifting end-of-life toward litter penalties.</p>
+    </div>
+
+    <div class="grid-3" style="gap:8px;">
+      <div class="form-group">
+        <label class="form-label" for="input-su-cost">8a. SU Cost (₹)</label>
+        <input id="input-su-cost" class="form-control" type="number" step="0.5" min="0" value="2" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="input-re-cost">8b. RE Cost (₹)</label>
+        <input id="input-re-cost" class="form-control" type="number" step="1" min="0" value="120" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="input-cost-wash">Wash (₹)</label>
+        <input id="input-cost-wash" class="form-control" type="number" step="0.1" min="0" value="1.2" />
+      </div>
+    </div>
+
+    <button id="calculate-btn" type="button" class="btn btn-primary btn-lg" style="width:100%; margin-top:6px;">
+      <span>Calculate Environmental Impact</span>
+      <span id="calc-status" style="display:none; align-items:center; gap:6px;">
+        <span class="spinner"></span>
+      </span>
+    </button>
+  </aside>
+
+  <!-- Page 4: Results & Break-Even Analysis -->
+  <div id="results-section" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+      <div>
+        <span class="eyebrow">Step 4 • Deterministic Results</span>
+        <h2 style="margin:0;">Your Environmental Impact Results</h2>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="export-csv-btn" type="button" class="btn btn-secondary btn-sm">Download CSV</button>
+        <button id="export-pdf-btn" type="button" class="btn btn-secondary btn-sm">Download PDF Report</button>
+        <button id="open-save-scenario-btn" type="button" class="btn btn-primary btn-sm">Save Scenario</button>
+        <button id="compare-another-btn" type="button" class="btn btn-ghost btn-sm">Compare Another Product</button>
+      </div>
+    </div>
+
+    <!-- A. Comparison Cards -->
+    <div id="results-breakdown-grid" class="breakdown-grid"></div>
+
+    <!-- B. Break-Even Visualization -->
+    <section id="break-even-section" class="chart-card" style="margin-bottom:20px;">
+      <div class="chart-header">
+        <div>
+          <span class="eyebrow">Reuse Break-Even Analysis</span>
+          <h3>Cumulative Impact vs Reuse Count</h3>
+        </div>
+        <div class="segmented" role="group" aria-label="Break-Even Metric">
+          <button type="button" class="seg-btn active" data-be-metric="carbon">Carbon</button>
+          <button type="button" class="seg-btn" data-be-metric="energy">Energy</button>
+          <button type="button" class="seg-btn" data-be-metric="water">Water</button>
+          <button type="button" class="seg-btn" data-be-metric="cost">Cost (₹)</button>
+        </div>
+      </div>
+
+      <div id="breakeven-banner" class="breakeven-banner">
+        <strong id="breakeven-headline" style="display:block; font-size:1rem; color:var(--deep-green); margin-bottom:4px;"></strong>
+        <span id="breakeven-explanation" style="font-size:0.86rem; color:var(--text-main);"></span>
+      </div>
+
+      <div class="chart-canvas-wrap tall">
+        <canvas id="analyzer-breakeven-chart"></canvas>
+      </div>
+    </section>
+
+    <!-- C. Environmental Savings -->
+    <div style="margin-bottom:20px;">
+      <span class="eyebrow">Net Modeled Outcome</span>
+      <div id="savings-cards-grid" class="kpi-grid" style="margin-bottom:0;"></div>
+    </div>
+
+    <!-- D. Deterministic Recommendation -->
+    <div class="recommendation-box">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+        <span class="eyebrow" style="color:var(--muted-gold); margin:0;">Rule-Based Recommendation Engine</span>
+        <span id="rec-badge" class="badge badge-positive">Evaluation</span>
+      </div>
+      <h3 id="rec-headline" style="margin-bottom:8px;"></h3>
+      <p id="rec-summary" style="margin:0; opacity:0.92; font-size:0.92rem;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Save Scenario Modal -->
+<div id="save-scenario-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="save-scenario-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="save-scenario-title" style="margin:0;">Save Scenario to SQLite</h3>
+      <button id="close-save-scenario-btn" type="button" class="btn btn-ghost btn-sm">Close</button>
+    </div>
+    <form id="save-scenario-form">
+      <div class="form-group">
+        <label class="form-label" for="save-scenario-name">Scenario Name</label>
+        <input id="save-scenario-name" class="form-control" type="text" required placeholder="e.g., Campus Cotton Bag Cold Wash" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="save-scenario-desc">Description</label>
+        <textarea id="save-scenario-desc" class="form-control" rows="3" placeholder="Notes on washing frequency, disposal pathway, or target reuse count..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="submit" class="btn btn-primary">Save Scenario</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Add Custom Product Modal -->
+<div id="custom-product-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="custom-product-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="custom-product-title" style="margin:0;">Add Custom Product to Database</h3>
+      <button id="close-custom-product-btn" type="button" class="btn btn-ghost btn-sm">Close</button>
+    </div>
+    <form id="custom-product-form">
+      <div class="grid-2" style="gap:12px;">
+        <div class="form-group">
+          <label class="form-label" for="cp-name">Product Name</label>
+          <input id="cp-name" class="form-control" type="text" required placeholder="e.g., Bamboo Reusable Cup" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cp-material">Material</label>
+          <input id="cp-material" class="form-control" type="text" required placeholder="e.g., Bamboo Composite" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cp-category">Category</label>
+          <select id="cp-category" class="form-select" required>
+            <option value="shopping_bags">Shopping Bags</option>
+            <option value="drinking_bottles">Drinking Bottles</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cp-type">Product Type</label>
+          <select id="cp-type" class="form-select" required>
+            <option value="reusable">Reusable</option>
+            <option value="single_use">Single-Use</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cp-cost">Purchase Cost (₹)</label>
+          <input id="cp-cost" class="form-control" type="number" step="0.5" min="0" value="180" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cp-mfg-carbon">Mfg Carbon (kg CO₂e)</label>
+          <input id="cp-mfg-carbon" class="form-control" type="number" step="0.01" min="0" value="1.5" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cp-mfg-energy">Mfg Energy (MJ)</label>
+          <input id="cp-mfg-energy" class="form-control" type="number" step="0.1" min="0" value="22.0" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cp-mfg-water">Mfg Water (Litres)</label>
+          <input id="cp-mfg-water" class="form-control" type="number" step="0.1" min="0" value="40.0" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="cp-desc">Description</label>
+        <input id="cp-desc" class="form-control" type="text" placeholder="Optional inventory notes..." />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="submit" class="btn btn-primary">Create &amp; Select Product</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analyzer.js') }}" defer></script>
+{% endblock %}

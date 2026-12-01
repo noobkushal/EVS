@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% include "_head.html" %}
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body>
+    <div class="app-shell">
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+      <aside id="app-sidebar" class="sidebar" aria-label="Main Sidebar Navigation">
+        <div class="sidebar-brand">
+          <a href="/" class="brand-link">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="16" fill="#124B38" />
+                <path
+                  d="M11 19.5C11 14.8 14.8 11 19.5 11H24.5V16C24.5 20.7 20.7 24.5 16 24.5C13.8 24.5 12 23.7 11 22.3"
+                  stroke="#EDF3ED"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M13.5 21.5L21 14"
+                  stroke="#D8A94F"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <span>EcoLoop</span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Analytics</div>
+          <a href="/dashboard" class="sidebar-link {% if active_page == 'dashboard' %}active{% endif %}">
+            <i data-lucide="layout-dashboard" width="17" height="17"></i>
+            <span>Overview</span>
+          </a>
+          <a href="/analyzer" class="sidebar-link {% if active_page == 'analyzer' %}active{% endif %}">
+            <i data-lucide="sliders" width="17" height="17"></i>
+            <span>Product Analyzer</span>
+          </a>
+          <a href="/analyzer#break-even-section" class="sidebar-link">
+            <i data-lucide="trending-up" width="17" height="17"></i>
+            <span>Break-Even Analysis</span>
+          </a>
+          <a href="/scenarios" class="sidebar-link {% if active_page == 'scenarios' %}active{% endif %}">
+            <i data-lucide="layers" width="17" height="17"></i>
+            <span>Scenario Comparison</span>
+          </a>
+
+          <div class="sidebar-section-label">Academic &amp; Data</div>
+          <a href="/evidence" class="sidebar-link {% if active_page == 'evidence' %}active{% endif %}">
+            <i data-lucide="database" width="17" height="17"></i>
+            <span>Evidence Library</span>
+          </a>
+          <a href="/methodology" class="sidebar-link {% if active_page == 'methodology' %}active{% endif %}">
+            <i data-lucide="book-open" width="17" height="17"></i>
+            <span>Methodology</span>
+          </a>
+          <a href="/about" class="sidebar-link {% if active_page == 'about' %}active{% endif %}">
+            <i data-lucide="info" width="17" height="17"></i>
+            <span>About</span>
+          </a>
+
+          <div class="sidebar-section-label">Public</div>
+          <a href="/" class="sidebar-link">
+            <i data-lucide="home" width="17" height="17"></i>
+            <span>Landing Page</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <strong style="color:var(--deep-green);">BMSIT&amp;M • Dept. of CSE</strong><br />
+          EVS Life-Cycle Analytics Prototype
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Toggle Menu">
+              <i data-lucide="menu" width="19" height="19"></i>
+            </button>
+            <span class="eyebrow" style="margin:0;">{% block topbar_eyebrow %}EcoLoop Workspace{% endblock %}</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="date-pill">
+              <i data-lucide="calendar" width="14" height="14"></i>
+              <span data-current-date>Today</span>
+            </span>
+            {% block topbar_actions %}
+            <a href="/analyzer" class="btn btn-primary btn-sm">Launch Analyzer</a>
+            {% endblock %}
+          </div>
+        </header>
+
+        <main class="workspace-content fade-in-up">
+          {% block content %}{% endblock %}
+        </main>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
